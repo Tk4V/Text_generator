@@ -1,0 +1,40 @@
+# Secrets
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Pipeline runtime artifacts
+softskills-book-pipeline/output/
+softskills-book-pipeline/logs/
+softskills-book-pipeline/storage/continuity.db
+softskills-book-pipeline/storage/factsheets/*.json
+softskills-book-pipeline/storage/style_anchors/*.json
+softskills-book-pipeline/storage/used_ngrams.json
+
+# Detector model weights (large)
+softskills-book-pipeline/models/
+*.safetensors
+*.bin
+*.pt

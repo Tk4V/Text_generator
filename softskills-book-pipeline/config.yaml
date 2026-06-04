@@ -1,0 +1,63 @@
+project:
+  title: "Developing Soft Skills: A Practical Methodology for Better Communication"
+  genre: "non-fiction methodology"
+  target_word_count: 150000
+  target_chapters: 30
+  outline_file: "book_outline.yaml"
+  style_anchor: null
+
+generation:
+  parallelism: 8                  # writers per chapter
+  paragraph_concurrency: 6        # paragraphs concurrently per chapter (was 4)
+  chapter_concurrency: 5          # chapters humanized in parallel (was 3)
+  reflection_passes: 1
+  humanization_intensity: "medium"
+  detector_threshold: 0.35
+  max_rewrites_per_chapter: 1
+  paraphraser_k_humanize: 3
+  paraphraser_k_detector: 4
+  enable_perplexity_shaper: false
+  output_format: "txt"
+
+budget:
+  total_usd: 160.0
+  state_file: "output/cost.json"
+  stop_on_exceed: true            # raise BudgetExceededError once cap hit
+
+models:
+  orchestrator: "claude-opus-4-7"
+  chapter_architect: "claude-opus-4-7"
+  case_study_bible: "claude-sonnet-4-6"
+  context_builder: "claude-haiku-4-5-20251001"
+  style_voice: "claude-opus-4-7"
+  research_agent: "claude-sonnet-4-6"
+  section_writer: "claude-sonnet-4-6"
+  dialogue_specialist: "claude-sonnet-4-6"
+  exercise_writer: "claude-sonnet-4-6"
+  description_writer: "claude-haiku-4-5-20251001"
+  continuity_auditor: "claude-opus-4-7"
+  pacing_critic: "claude-haiku-4-5-20251001"
+  style_auditor: "claude-sonnet-4-6"
+  logic_checker: "claude-sonnet-4-6"
+  adversarial_paraphraser: "claude-sonnet-4-6"
+  stylometric_mimic: "claude-opus-4-7"
+  burstiness_injector: "claude-haiku-4-5-20251001"
+  perplexity_shaper: "claude-haiku-4-5-20251001"
+
+safety:
+  max_runtime_hours: 12
+  pause_on_error: true
+  pause_before_full_pipeline: true
+
+paths:
+  drafts_dir: "output/drafts"
+  factsheets_dir: "storage/factsheets"
+  style_anchors_dir: "storage/style_anchors"
+  db_path: "storage/continuity.db"
+  logs_dir: "logs"
+  final_txt: "output/final.txt"
+  final_md: "output/final_with_metadata.md"
+  report_json: "output/report.json"
+  state_file: "output/pipeline_state.json"
+  forbidden_phrases: "forbidden_phrases.txt"
+  used_ngrams: "storage/used_ngrams.json"
